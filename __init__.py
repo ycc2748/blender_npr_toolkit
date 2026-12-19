@@ -8,13 +8,13 @@ bl_info = {
     "category": "Render",
 }
 
-#from . import properties
-from . import node_assets  # noqa: F401  純工具函式,沒有 bpy.types class 要註冊
+from . import properties
+from . import node_assets 
 from . import operators
 from . import ui
+from . import light_link
 
-# modules = (properties, operators, ui)
-modules = (operators, ui)
+modules = (properties, operators, light_link, ui)
 
 def register():
     for m in modules:

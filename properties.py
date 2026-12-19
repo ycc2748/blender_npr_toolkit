@@ -36,9 +36,12 @@ def register():
     for cls in classes:
         bpy.utils.register_class(cls)
     bpy.types.Scene.npr_props = PointerProperty(type=NPR_Properties)
+    bpy.types.Object.npr_light_collection = PointerProperty(
+        name="Light Group", type=bpy.types.Collection)
 
 
 def unregister():
     del bpy.types.Scene.npr_props
+    del bpy.types.Object.npr_light_collection
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)

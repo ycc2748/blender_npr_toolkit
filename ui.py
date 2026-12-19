@@ -4,6 +4,7 @@ from bpy.types import Panel
 from .operators import NPR_OT_add_generator
 from .operators import NPR_OT_add_test_cube
 from .operators import NPR_OT_add_texture
+from .light_link import NPR_OT_update_light_dir
 from . import node_assets
 
 
@@ -49,7 +50,10 @@ class NPR_PT_generators_panel(Panel):
             return
 
         layout.separator()
-
+        layout.prop(obj, "npr_light_collection")
+        layout.operator(NPR_OT_update_light_dir.bl_idname, icon='LIGHT_SUN')
+        layout.separator()
+        
         for key, info in node_assets.GENERATORS.items():
             mod = node_assets.find_modifier(obj, info["node_group"])
             if mod is None:
